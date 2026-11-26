@@ -16,12 +16,10 @@
         <texture name="sky" type="skybox" builtin="gradient" rgb1="0.36 0.56 0.82" rgb2="0.88 0.91 0.94" width="512" height="512"/>
         <texture name="grass" type="2d" builtin="checker" mark="random" random="0.15" rgb1="0.2 0.44 0.19" rgb2="0.17 0.39 0.17" markrgb="0.14 0.33 0.14" width="1024" height="1024"/>
         <material name="grass" texture="grass" texrepeat="8 0.5"/>
-        <texture name="tartan" type="2d" builtin="flat" mark="random" random="0.2" rgb1="0.66 0.33 0.23" markrgb="0.58 0.28 0.2" width="512" height="512"/>
-        <material name="track" texture="tartan" texrepeat="4 4" texuniform="true" specular="0" shininess="0"/>
-        <material name="track_side" rgba="0.48 0.24 0.17 1" specular="0" shininess="0"/>
-        <material name="track_line" rgba="0.9 0.9 0.87 1" specular="0" shininess="0"/>
         <texture name="infield_grass" type="2d" builtin="flat" mark="random" random="0.2" rgb1="0.19 0.4 0.16" markrgb="0.15 0.33 0.13" width="512" height="512"/>
         <material name="infield" texture="infield_grass" texrepeat="4 4" texuniform="true" specular="0" shininess="0"/>
+        <material name="platform_side" rgba="0.33 0.3 0.27 1" specular="0" shininess="0"/>
+        <material name="platform_edge" rgba="0.86 0.87 0.86 1" specular="0" shininess="0"/>
         <material name="board" rgba="0.86 0.87 0.86 1" specular="0.15"/>
         <material name="line" rgba="0.9 0.9 0.87 1"/>
         <texture name="ball" type="cube" builtin="checker" rgb1="0.97 0.97 0.97" rgb2="0.08 0.08 0.08" width="64" height="64"/>
@@ -45,60 +43,25 @@
         <geom name="floor" type="plane" size="8 5.5 0.1" material="grass" friction="1 0.005 0.0001"/>
 
         <!-- Stadium around the field, all visual only -->
-        <!-- Floating athletics track: a thick slab with 6 lanes and a sprint straight -->
-        <geom name="slab_straight" type="box" pos="0 0 -0.48" size="5.5 9.95 0.415" contype="0" conaffinity="0" material="track_side"/>
-        <geom name="slab_end_blue" type="cylinder" pos="-5.5 0 -0.48" size="9.95 0.415" contype="0" conaffinity="0" material="track_side"/>
-        <geom name="slab_end_red" type="cylinder" pos="5.5 0 -0.48" size="9.95 0.415" contype="0" conaffinity="0" material="track_side"/>
-        <geom name="slab_sprint" type="box" pos="10.75 -8.15 -0.48" size="5.25 1.80 0.415" contype="0" conaffinity="0" material="track_side"/>
-        <geom name="track_surface_straight" type="box" pos="0 0 -0.060" size="5.5 9.950 0.0005" contype="0" conaffinity="0" material="track"/>
-        <geom name="track_surface_end_blue" type="cylinder" pos="-5.5 0 -0.060" size="9.950 0.0005" contype="0" conaffinity="0" material="track"/>
-        <geom name="track_surface_end_red" type="cylinder" pos="5.5 0 -0.060" size="9.950 0.0005" contype="0" conaffinity="0" material="track"/>
-        <geom name="lane_line_5_straight" type="box" pos="0 0 -0.056" size="5.5 9.375 0.0005" contype="0" conaffinity="0" material="track_line"/>
-        <geom name="lane_line_5_end_blue" type="cylinder" pos="-5.5 0 -0.056" size="9.375 0.0005" contype="0" conaffinity="0" material="track_line"/>
-        <geom name="lane_line_5_end_red" type="cylinder" pos="5.5 0 -0.056" size="9.375 0.0005" contype="0" conaffinity="0" material="track_line"/>
-        <geom name="lane_5_straight" type="box" pos="0 0 -0.052" size="5.5 9.325 0.0005" contype="0" conaffinity="0" material="track"/>
-        <geom name="lane_5_end_blue" type="cylinder" pos="-5.5 0 -0.052" size="9.325 0.0005" contype="0" conaffinity="0" material="track"/>
-        <geom name="lane_5_end_red" type="cylinder" pos="5.5 0 -0.052" size="9.325 0.0005" contype="0" conaffinity="0" material="track"/>
-        <geom name="lane_line_4_straight" type="box" pos="0 0 -0.048" size="5.5 8.775 0.0005" contype="0" conaffinity="0" material="track_line"/>
-        <geom name="lane_line_4_end_blue" type="cylinder" pos="-5.5 0 -0.048" size="8.775 0.0005" contype="0" conaffinity="0" material="track_line"/>
-        <geom name="lane_line_4_end_red" type="cylinder" pos="5.5 0 -0.048" size="8.775 0.0005" contype="0" conaffinity="0" material="track_line"/>
-        <geom name="lane_4_straight" type="box" pos="0 0 -0.044" size="5.5 8.725 0.0005" contype="0" conaffinity="0" material="track"/>
-        <geom name="lane_4_end_blue" type="cylinder" pos="-5.5 0 -0.044" size="8.725 0.0005" contype="0" conaffinity="0" material="track"/>
-        <geom name="lane_4_end_red" type="cylinder" pos="5.5 0 -0.044" size="8.725 0.0005" contype="0" conaffinity="0" material="track"/>
-        <geom name="lane_line_3_straight" type="box" pos="0 0 -0.040" size="5.5 8.175 0.0005" contype="0" conaffinity="0" material="track_line"/>
-        <geom name="lane_line_3_end_blue" type="cylinder" pos="-5.5 0 -0.040" size="8.175 0.0005" contype="0" conaffinity="0" material="track_line"/>
-        <geom name="lane_line_3_end_red" type="cylinder" pos="5.5 0 -0.040" size="8.175 0.0005" contype="0" conaffinity="0" material="track_line"/>
-        <geom name="lane_3_straight" type="box" pos="0 0 -0.036" size="5.5 8.125 0.0005" contype="0" conaffinity="0" material="track"/>
-        <geom name="lane_3_end_blue" type="cylinder" pos="-5.5 0 -0.036" size="8.125 0.0005" contype="0" conaffinity="0" material="track"/>
-        <geom name="lane_3_end_red" type="cylinder" pos="5.5 0 -0.036" size="8.125 0.0005" contype="0" conaffinity="0" material="track"/>
-        <geom name="lane_line_2_straight" type="box" pos="0 0 -0.032" size="5.5 7.575 0.0005" contype="0" conaffinity="0" material="track_line"/>
-        <geom name="lane_line_2_end_blue" type="cylinder" pos="-5.5 0 -0.032" size="7.575 0.0005" contype="0" conaffinity="0" material="track_line"/>
-        <geom name="lane_line_2_end_red" type="cylinder" pos="5.5 0 -0.032" size="7.575 0.0005" contype="0" conaffinity="0" material="track_line"/>
-        <geom name="lane_2_straight" type="box" pos="0 0 -0.028" size="5.5 7.525 0.0005" contype="0" conaffinity="0" material="track"/>
-        <geom name="lane_2_end_blue" type="cylinder" pos="-5.5 0 -0.028" size="7.525 0.0005" contype="0" conaffinity="0" material="track"/>
-        <geom name="lane_2_end_red" type="cylinder" pos="5.5 0 -0.028" size="7.525 0.0005" contype="0" conaffinity="0" material="track"/>
-        <geom name="lane_line_1_straight" type="box" pos="0 0 -0.024" size="5.5 6.975 0.0005" contype="0" conaffinity="0" material="track_line"/>
-        <geom name="lane_line_1_end_blue" type="cylinder" pos="-5.5 0 -0.024" size="6.975 0.0005" contype="0" conaffinity="0" material="track_line"/>
-        <geom name="lane_line_1_end_red" type="cylinder" pos="5.5 0 -0.024" size="6.975 0.0005" contype="0" conaffinity="0" material="track_line"/>
-        <geom name="lane_1_straight" type="box" pos="0 0 -0.020" size="5.5 6.925 0.0005" contype="0" conaffinity="0" material="track"/>
-        <geom name="lane_1_end_blue" type="cylinder" pos="-5.5 0 -0.020" size="6.925 0.0005" contype="0" conaffinity="0" material="track"/>
-        <geom name="lane_1_end_red" type="cylinder" pos="5.5 0 -0.020" size="6.925 0.0005" contype="0" conaffinity="0" material="track"/>
-        <geom name="lane_line_inner_straight" type="box" pos="0 0 -0.016" size="5.5 6.375 0.0005" contype="0" conaffinity="0" material="track_line"/>
-        <geom name="lane_line_inner_end_blue" type="cylinder" pos="-5.5 0 -0.016" size="6.375 0.0005" contype="0" conaffinity="0" material="track_line"/>
-        <geom name="lane_line_inner_end_red" type="cylinder" pos="5.5 0 -0.016" size="6.375 0.0005" contype="0" conaffinity="0" material="track_line"/>
-        <geom name="infield_straight" type="box" pos="0 0 -0.012" size="5.5 6.325 0.0005" contype="0" conaffinity="0" material="infield"/>
-        <geom name="infield_end_blue" type="cylinder" pos="-5.5 0 -0.012" size="6.325 0.0005" contype="0" conaffinity="0" material="infield"/>
-        <geom name="infield_end_red" type="cylinder" pos="5.5 0 -0.012" size="6.325 0.0005" contype="0" conaffinity="0" material="infield"/>
-        <!-- Sprint straight running past the curve, with a start line -->
-        <geom name="sprint_surface" type="box" pos="10.75 -8.150 -0.008" size="5.25 1.825 0.0005" contype="0" conaffinity="0" material="track"/>
-        <geom name="sprint_line_0" type="box" pos="10.75 -6.350 -0.004" size="5.25 0.025 0.0005" contype="0" conaffinity="0" material="track_line"/>
-        <geom name="sprint_line_1" type="box" pos="10.75 -6.950 -0.004" size="5.25 0.025 0.0005" contype="0" conaffinity="0" material="track_line"/>
-        <geom name="sprint_line_2" type="box" pos="10.75 -7.550 -0.004" size="5.25 0.025 0.0005" contype="0" conaffinity="0" material="track_line"/>
-        <geom name="sprint_line_3" type="box" pos="10.75 -8.150 -0.004" size="5.25 0.025 0.0005" contype="0" conaffinity="0" material="track_line"/>
-        <geom name="sprint_line_4" type="box" pos="10.75 -8.750 -0.004" size="5.25 0.025 0.0005" contype="0" conaffinity="0" material="track_line"/>
-        <geom name="sprint_line_5" type="box" pos="10.75 -9.350 -0.004" size="5.25 0.025 0.0005" contype="0" conaffinity="0" material="track_line"/>
-        <geom name="sprint_line_6" type="box" pos="10.75 -9.950 -0.004" size="5.25 0.025 0.0005" contype="0" conaffinity="0" material="track_line"/>
-        <geom name="sprint_start_line" type="box" pos="15.40 -8.150 -0.004" size="0.04 1.800 0.0005" contype="0" conaffinity="0" material="track_line"/>
+        <!-- Floating grass platform under the field, thin with rounded corners -->
+        <geom name="platform_long" type="box" pos="0 0 -0.150" size="9.000 8.000 0.12" contype="0" conaffinity="0" material="platform_side"/>
+        <geom name="platform_wide" type="box" pos="0 0 -0.150" size="10.500 6.500 0.12" contype="0" conaffinity="0" material="platform_side"/>
+        <geom name="platform_corner_0" type="cylinder" pos="9.000 6.500 -0.150" size="1.5 0.12" contype="0" conaffinity="0" material="platform_side"/>
+        <geom name="platform_corner_1" type="cylinder" pos="-9.000 6.500 -0.150" size="1.5 0.12" contype="0" conaffinity="0" material="platform_side"/>
+        <geom name="platform_corner_2" type="cylinder" pos="9.000 -6.500 -0.150" size="1.5 0.12" contype="0" conaffinity="0" material="platform_side"/>
+        <geom name="platform_corner_3" type="cylinder" pos="-9.000 -6.500 -0.150" size="1.5 0.12" contype="0" conaffinity="0" material="platform_side"/>
+        <geom name="platform_trim_long" type="box" pos="0 0 -0.025" size="9.000 8.000 0.0005" contype="0" conaffinity="0" material="platform_edge"/>
+        <geom name="platform_trim_wide" type="box" pos="0 0 -0.025" size="10.500 6.500 0.0005" contype="0" conaffinity="0" material="platform_edge"/>
+        <geom name="platform_trim_corner_0" type="cylinder" pos="9.000 6.500 -0.025" size="1.5 0.0005" contype="0" conaffinity="0" material="platform_edge"/>
+        <geom name="platform_trim_corner_1" type="cylinder" pos="-9.000 6.500 -0.025" size="1.5 0.0005" contype="0" conaffinity="0" material="platform_edge"/>
+        <geom name="platform_trim_corner_2" type="cylinder" pos="9.000 -6.500 -0.025" size="1.5 0.0005" contype="0" conaffinity="0" material="platform_edge"/>
+        <geom name="platform_trim_corner_3" type="cylinder" pos="-9.000 -6.500 -0.025" size="1.5 0.0005" contype="0" conaffinity="0" material="platform_edge"/>
+        <geom name="platform_top_long" type="box" pos="0 0 -0.020" size="9.000 7.880 0.0005" contype="0" conaffinity="0" material="infield"/>
+        <geom name="platform_top_wide" type="box" pos="0 0 -0.020" size="10.380 6.500 0.0005" contype="0" conaffinity="0" material="infield"/>
+        <geom name="platform_top_corner_0" type="cylinder" pos="9.000 6.500 -0.020" size="1.38 0.0005" contype="0" conaffinity="0" material="infield"/>
+        <geom name="platform_top_corner_1" type="cylinder" pos="-9.000 6.500 -0.020" size="1.38 0.0005" contype="0" conaffinity="0" material="infield"/>
+        <geom name="platform_top_corner_2" type="cylinder" pos="9.000 -6.500 -0.020" size="1.38 0.0005" contype="0" conaffinity="0" material="infield"/>
+        <geom name="platform_top_corner_3" type="cylinder" pos="-9.000 -6.500 -0.020" size="1.38 0.0005" contype="0" conaffinity="0" material="infield"/>
         <!-- White boards around the field -->
         <geom name="board_left" type="box" pos="0 5.6 0.25" size="8.13 0.03 0.25" contype="0" conaffinity="0" material="board"/>
         <geom name="board_right" type="box" pos="0 -5.6 0.25" size="8.13 0.03 0.25" contype="0" conaffinity="0" material="board"/>
