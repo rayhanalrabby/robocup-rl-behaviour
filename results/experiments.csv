@@ -1,0 +1,5 @@
+run_id,date,behaviour,policy,name,seed,git_commit,git_dirty,notes,episodes,save_rate,save_rate_ci95,saves,goals,misses,timeouts,steps,n_envs,n_steps,batch_size,learning_rate,gamma,ent_coef,log_std_init,train_time_s,fps
+2026-11-26_131852_keeper_scripted_static,2026-11-26_131852,keeper,scripted_static,static,,d2eee44,True,,1000,0.1302,0.0213,125,835,8,32,,,,,,,,,,
+2026-11-26_131852_keeper_scripted_angle,2026-11-26_131852,keeper,scripted_angle,angle,,d2eee44,True,,1000,0.3281,0.0299,311,637,6,46,,,,,,,,,,
+2026-11-26_131852_keeper_scripted_intercept,2026-11-26_131852,keeper,scripted_intercept,intercept,,d2eee44,True,,1000,0.9263,0.0165,893,71,0,36,,,,,,,,,,
+2026-11-26_131906_keeper_baseline_seed0,2026-11-26_131906,keeper,ppo,baseline,0,d2eee44,True,first full run with tracking,1000,0.2023,0.0253,196,773,7,24,1000000,8,256,256,0.0003,0.98,0.0,-1.0,360,2778

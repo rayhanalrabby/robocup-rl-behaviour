@@ -8,7 +8,10 @@ env/
 .ipynb_checkpoints/
 
 # Training output
-results/*
+# Training output: keep configs, eval results and experiments.csv, ignore models and logs
+results/runs/*/model.zip
+results/runs/*/progress.csv
+results/keeper_ppo.zip
 runs/
 logs/
 wandb/
