@@ -1,4 +1,5 @@
 import argparse
+import json
 import sys
 import time
 from pathlib import Path
@@ -9,28 +10,35 @@ import mujoco.viewer
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import behaviours
-from train.experiment import find_run
+from train.experiment import find_run, parse_env_config
 
 p = argparse.ArgumentParser(description="Watch a policy in the viewer.")
 p.add_argument("policy", help="a scripted policy name (e.g. intercept) or 'ppo'")
 p.add_argument("--behaviour", default="keeper")
 p.add_argument("--run", default="latest", help="which trained run to load for ppo")
 p.add_argument("--episodes", type=int, default=20)
+p.add_argument("--env-config", default=None, help="env settings, e.g. \"max_passes=3\"; ppo uses its run's settings unless this is given")
 args = p.parse_args()
 
 behaviour = behaviours.load(args.behaviour)
+env_config = parse_env_config(args.env_config)
 if args.policy == "ppo":
     from stable_baselines3 import PPO
     run_dir = find_run(args.run)
     print("Loading", run_dir.name)
     model = PPO.load(run_dir / "model.zip")
+    env_config = env_config or json.loads((run_dir / "config.json").read_text()).get("env_config", {})
     policy = lambda obs: model.predict(obs, deterministic=True)[0]
 else:
     policy = behaviour.SCRIPTED[args.policy]
 
-env = behaviour.ENV()
-with mujoco.viewer.launch_passive(env.model, env.data) as viewer:
-    mujoco.mjv_defaultFreeCamera(env.model, viewer.cam)
+env = behaviour.ENV(**env_config)
+with mujoco.viewer.launch_passive(env.model, env.data, show_left_ui=False, show_right_ui=False) as viewer:
+    # Look from the field towards the goal
+    viewer.cam.lookat[:] = [-5.8, 0.0, 0.3]
+    viewer.cam.distance = 6.0
+    viewer.cam.azimuth = 180
+    viewer.cam.elevation = -25
     for episode in range(args.episodes):
         obs, _ = env.reset(seed=10_000 + episode)  # episodes not used in evaluation
         done = False

@@ -1,5 +1,14 @@
-run_id,date,behaviour,policy,name,seed,git_commit,git_dirty,notes,episodes,save_rate,save_rate_ci95,saves,goals,misses,timeouts,steps,n_envs,n_steps,batch_size,learning_rate,gamma,ent_coef,log_std_init,train_time_s,fps
-2026-11-26_131852_keeper_scripted_static,2026-11-26_131852,keeper,scripted_static,static,,d2eee44,True,,1000,0.1302,0.0213,125,835,8,32,,,,,,,,,,
-2026-11-26_131852_keeper_scripted_angle,2026-11-26_131852,keeper,scripted_angle,angle,,d2eee44,True,,1000,0.3281,0.0299,311,637,6,46,,,,,,,,,,
-2026-11-26_131852_keeper_scripted_intercept,2026-11-26_131852,keeper,scripted_intercept,intercept,,d2eee44,True,,1000,0.9263,0.0165,893,71,0,36,,,,,,,,,,
-2026-11-26_131906_keeper_baseline_seed0,2026-11-26_131906,keeper,ppo,baseline,0,d2eee44,True,first full run with tracking,1000,0.2023,0.0253,196,773,7,24,1000000,8,256,256,0.0003,0.98,0.0,-1.0,360,2778
+run_id,date,behaviour,policy,name,seed,git_commit,git_dirty,notes,episodes,save_rate,save_rate_ci95,saves,goals,misses,timeouts,steps,n_envs,n_steps,batch_size,learning_rate,gamma,ent_coef,log_std_init,train_time_s,fps,env_config,wide,short,wasted_stances
+2026-11-26_131852_keeper_scripted_static,2026-11-26_131852,keeper,scripted_static,static,,d2eee44,True,,1000,0.1302,0.0213,125,835,8,32,,,,,,,,,,,,,,
+2026-11-26_131852_keeper_scripted_angle,2026-11-26_131852,keeper,scripted_angle,angle,,d2eee44,True,,1000,0.3281,0.0299,311,637,6,46,,,,,,,,,,,,,,
+2026-11-26_131852_keeper_scripted_intercept,2026-11-26_131852,keeper,scripted_intercept,intercept,,d2eee44,True,,1000,0.9263,0.0165,893,71,0,36,,,,,,,,,,,,,,
+2026-11-26_131906_keeper_baseline_seed0,2026-11-26_131906,keeper,ppo,baseline,0,d2eee44,True,first full run with tracking,1000,0.2023,0.0253,196,773,7,24,1000000,8,256,256,0.0003,0.98,0.0,-1.0,360,2778,,,,
+2026-12-03_133517_keeper_k1_scripted_static,2026-12-03_133517,keeper_k1,scripted_static,static,,c5d45ff,True,,1000,0.2474,0.0274,235,715,50,0,,,,,,,,,,,,,,
+2026-12-03_133517_keeper_k1_scripted_team,2026-12-03_133517,keeper_k1,scripted_team,team,,c5d45ff,True,,1000,0.5,0.0318,475,475,50,0,,,,,,,,,,,,,,
+2026-12-03_133517_keeper_k1_scripted_intercept,2026-12-03_133517,keeper_k1,scripted_intercept,intercept,,c5d45ff,True,,1000,0.976,0.0095,976,24,0,0,,,,,,,,,,,,,,
+2026-12-03_133517_keeper_k1_scripted_intercept_stance,2026-12-03_133517,keeper_k1,scripted_intercept_stance,intercept_stance,,c5d45ff,True,,1000,0.976,0.0095,976,24,0,0,,,,,,,,,,,,,,
+2026-12-03_133608_keeper_k1_k1_baseline_seed0,2026-12-03_133608,keeper_k1,ppo,k1_baseline,0,c5d45ff,True,first full run with K1 limits,1000,0.5225,0.0317,499,456,45,0,1000000,8,256,256,0.0003,0.98,0.0,-1.0,259,3859,,,,
+2026-12-03_164428_goalie_scripted_static,2026-12-03_164428,goalie,scripted_static,static,,c5d45ff,True,,1000,0.1123,0.0285,53,419,,7,,,,,,,,,,,{},398,123,0
+2026-12-03_164428_goalie_scripted_angle,2026-12-03_164428,goalie,scripted_angle,angle,,c5d45ff,True,,1000,0.3411,0.0426,162,313,,7,,,,,,,,,,,{},388,130,0
+2026-12-03_164428_goalie_scripted_intercept,2026-12-03_164428,goalie,scripted_intercept,intercept,,c5d45ff,True,,1000,0.6008,0.0438,289,192,,5,,,,,,,,,,,{},393,121,119
+2026-12-03_170327_goalie_step1_3M_seed0,2026-12-03_170327,goalie,ppo,step1_3M,0,c5d45ff,True,step 1 full randomisation,1000,0.1276,0.0299,61,417,,15,3000000,8,256,256,0.0003,0.98,0.0,-1.0,819,3662,{},392,115,28

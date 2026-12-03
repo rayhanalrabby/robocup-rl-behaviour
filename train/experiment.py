@@ -38,6 +38,7 @@ def new_run(behaviour, name, seed, settings, notes=""):
 
 def record(row):
     """Add one row to results/experiments.csv. New columns are added without losing old rows."""
+    row = {k: json.dumps(v) if isinstance(v, (dict, list)) else v for k, v in row.items()}
     RESULTS.mkdir(exist_ok=True)
     rows = []
     if TABLE.exists():
@@ -66,3 +67,17 @@ def find_run(run):
     if not matches:
         raise SystemExit(f"No run matching '{run}'")
     return matches[-1]
+
+
+def parse_env_config(text):
+    """Env settings from the command line: JSON, or key=value pairs like max_passes=3,view_range=null."""
+    if not text:
+        return {}
+    text = text.strip()
+    if text.startswith("{"):
+        return json.loads(text)
+    config = {}
+    for item in text.split():
+        key, value = item.split("=", 1)
+        config[key] = json.loads(value)
+    return config

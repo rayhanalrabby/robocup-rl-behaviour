@@ -12,7 +12,7 @@ from stable_baselines3.common.logger import configure
 from stable_baselines3.common.vec_env import SubprocVecEnv
 
 import behaviours
-from train.experiment import new_run, record
+from train.experiment import new_run, parse_env_config, record
 
 
 def parse_args():
@@ -29,17 +29,20 @@ def parse_args():
     p.add_argument("--gamma", type=float, default=0.98)
     p.add_argument("--ent-coef", type=float, default=0.0, help="exploration bonus")
     p.add_argument("--log-std-init", type=float, default=-1.0, help="starting randomness of actions")
+    p.add_argument("--env-config", default="{}", help="env settings, e.g. \"max_passes=3 view_range=null\" or JSON")
     return p.parse_args()
 
 
 if __name__ == "__main__":
     args = parse_args()
     behaviour = behaviours.load(args.behaviour)
-    settings = {k: v for k, v in vars(args).items() if k not in ("behaviour", "name", "seed", "notes")}
+    env_config = parse_env_config(args.env_config)
+    settings = {k: v for k, v in vars(args).items() if k not in ("behaviour", "name", "seed", "notes", "env_config")}
+    settings["env_config"] = env_config
     run_dir, info = new_run(args.behaviour, args.name, args.seed, settings, args.notes)
     print("Run folder:", run_dir)
 
-    env = make_vec_env(behaviour.ENV, n_envs=args.n_envs, seed=args.seed, vec_env_cls=SubprocVecEnv)
+    env = make_vec_env(behaviour.ENV, n_envs=args.n_envs, seed=args.seed, vec_env_cls=SubprocVecEnv, env_kwargs=env_config)
     model = PPO("MlpPolicy", env, n_steps=args.n_steps, batch_size=args.batch_size, learning_rate=args.learning_rate,
                 gamma=args.gamma, ent_coef=args.ent_coef, policy_kwargs={"log_std_init": args.log_std_init}, seed=args.seed, verbose=1)
     model.set_logger(configure(str(run_dir), ["stdout", "csv"]))  # training table also saved as progress.csv
@@ -51,7 +54,8 @@ if __name__ == "__main__":
     env.close()
 
     print("Evaluating...")
-    results = behaviour.evaluate(lambda obs: model.predict(obs, deterministic=True)[0])
+    policy = lambda obs: model.predict(obs, deterministic=True)[0]
+    results = behaviour.evaluate(policy, env_config=env_config) if env_config else behaviour.evaluate(policy)
     results["train_time_s"] = round(train_time)
     results["fps"] = round(args.steps / train_time)
     (run_dir / "eval.json").write_text(json.dumps(results, indent=2))

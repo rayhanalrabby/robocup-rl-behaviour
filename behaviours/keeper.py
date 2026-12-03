@@ -47,9 +47,9 @@ def intercept_keeper(obs):
 SCRIPTED = {"static": static_keeper, "angle": angle_keeper, "intercept": intercept_keeper}
 
 
-def evaluate(policy, episodes=EVAL_EPISODES):
+def evaluate(policy, episodes=EVAL_EPISODES, env_cls=ENV):
     """Run the policy on the fixed set of shots and return the results as a dict."""
-    env = ENV()
+    env = env_cls()
     counts = {"save": 0, "goal": 0, "miss": 0, "timeout": 0}
     for seed in range(episodes):
         obs, _ = env.reset(seed=seed)
@@ -62,5 +62,5 @@ def evaluate(policy, episodes=EVAL_EPISODES):
     on_target = counts["save"] + counts["goal"]
     rate = counts["save"] / on_target if on_target else 0.0
     ci = 1.96 * np.sqrt(rate * (1 - rate) / on_target) if on_target else 0.0
-    return {"episodes": episodes, "save_rate": round(rate, 4), "save_rate_ci95": round(ci, 4), "saves": counts["save"],
+    return {"episodes": episodes, "save_rate": round(rate, 4), "save_rate_ci95": round(float(ci), 4), "saves": counts["save"],
             "goals": counts["goal"], "misses": counts["miss"], "timeouts": counts["timeout"]}
