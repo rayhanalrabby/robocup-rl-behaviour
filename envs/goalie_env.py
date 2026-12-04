@@ -34,6 +34,18 @@ DEFAULTS = {
     "max_passes": 0,  # step 2: up to this many passes before the shot
     "stance": True,  # wide stance save available
     "stance_delay": 0.3,  # s before the stance blocks the ball (my guess, to measure)
+    "wasted_stance_penalty": 0.05,  # reward lost for starting the stance when nothing is going in
+    "shaping": 0.5,  # weight of the positioning hint (potential-based)
+    "shaping_gamma": 0.98,  # must match the trainer's gamma for the hint to be potential-based
+    "stage": "full",  # starting point for the settings, see STAGES
+}
+
+# Named sets of settings, applied before any single settings you give
+STAGES = {
+    "full": {},  # everything randomised, K1 vision
+    "easy": {"view_range": None, "view_angle": 360.0, "ball_noise": 0.0, "speed_range": [1.0, 1.0],
+             "on_target": 1.0, "shot_strength": [1.2, 2.5], "kick_delay": [0.5, 2.0]},  # first curriculum stage
+    "perfect_vision": {"view_range": None, "view_angle": 360.0, "ball_noise": 0.0},  # for the best-case goalie
 }
 
 
@@ -59,9 +71,9 @@ class GoalieEnv(gym.Env):
     the ball inside its camera view and range, with noise. max_passes > 0 gives step 2: the ball
     is passed around before the shot, as if there were several attackers.
 
-    Inputs (18): goalie x, y, cos and sin of facing, forward and sideways speed, turn speed,
+    Inputs (21): goalie x, y, cos and sin of facing, forward and sideways speed, turn speed,
     last seen ball position and velocity relative to the goalie, ball seen now, time since seen,
-    stance on, 4 spare zeros.
+    stance on, predicted crossing (coming at us, where relative to the goalie, how soon), 4 spare zeros.
     Outputs (4): forward speed, sideways speed, turn speed, save (above 0 = wide stance).
     """
 
@@ -69,10 +81,11 @@ class GoalieEnv(gym.Env):
         unknown = set(config) - set(DEFAULTS)
         if unknown:
             raise ValueError(f"Unknown env settings: {unknown}")
-        self.cfg = {**DEFAULTS, **config}
+        stage = config.get("stage", DEFAULTS["stage"])
+        self.cfg = {**DEFAULTS, **STAGES[stage], **config}
         self.model = mujoco.MjModel.from_xml_string(SCENE.read_text())
         self.data = mujoco.MjData(self.model)
-        self.observation_space = gym.spaces.Box(-np.inf, np.inf, shape=(14 + OTHER_SLOTS,), dtype=np.float32)
+        self.observation_space = gym.spaces.Box(-np.inf, np.inf, shape=(17 + OTHER_SLOTS,), dtype=np.float32)
         self.action_space = gym.spaces.Box(-1.0, 1.0, shape=(4,), dtype=np.float32)
         self.ball_q = self.model.joint("ball_joint").qposadr[0]
         self.ball_v = self.model.joint("ball_joint").dofadr[0]
@@ -137,6 +150,7 @@ class GoalieEnv(gym.Env):
         self.seen_pos, self.seen_vel, self.seen_time = None, np.zeros(2), -1.0
         mujoco.mj_forward(self.model, self.data)
         self._look()
+        self.prev_potential = self._potential()
         return self._obs(), {}
 
     def _kick_shot(self):
@@ -189,7 +203,7 @@ class GoalieEnv(gym.Env):
         if self.cfg["stance"] and self.stance_start is None and action[3] > 0:
             self.stance_start = now
             if not (self.phase == "shot" and self.shot_on_target):
-                penalty = -0.2  # wasted save: nothing is going in
+                penalty = -self.cfg["wasted_stance_penalty"]  # wasted save: nothing is going in
                 self.wasted += 1
         if self.stance_start is not None and now - self.stance_start > STANCE_TIME and action[3] <= 0:
             self.stance_start = None
@@ -238,6 +252,24 @@ class GoalieEnv(gym.Env):
             self.seen_vel = vel + self.np_random.normal(0, noise, 2)
             self.seen_time = self.data.time
 
+    def _ball_estimate(self):
+        """Where the goalie thinks the ball is now: last seen position moved on by its last seen velocity."""
+        if self.seen_pos is None:
+            return None
+        return self.seen_pos + self.seen_vel * (self.data.time - self.seen_time)
+
+    def _crossing(self):
+        """Predicted crossing of the goalie's x line, like the team's FieldInterceptBall: [coming, y offset, time]."""
+        pos, _, _ = self._keeper()
+        ball = self._ball_estimate()
+        if ball is None or self.seen_vel[0] > -0.3:
+            return np.array([0.0, 0.0, 1.0])
+        t = (pos[0] - ball[0]) / self.seen_vel[0]
+        if t < 0:
+            return np.array([0.0, 0.0, 1.0])
+        offset = ball[1] + self.seen_vel[1] * t - pos[1]
+        return np.array([1.0, np.clip(offset / 2.0, -1, 1), min(t, 3.0) / 3.0])
+
     def _obs(self):
         pos, yaw, vel = self._keeper()
         own_vel = rotate(vel, -yaw)
@@ -252,6 +284,7 @@ class GoalieEnv(gym.Env):
             [own_vel[0] / 1.2, own_vel[1] / 1.2, self.data.qvel[self.kv[2]] / self.cfg["turn_speed"]],
             ball_rel / 7.0, ball_vel / 3.5,
             [float(self.seen_now), since, float(self.stance_start is not None)],
+            self._crossing(),
             np.zeros(OTHER_SLOTS),
         ])
         return obs.astype(np.float32)
@@ -267,6 +300,12 @@ class GoalieEnv(gym.Env):
         spot = ball + max(0.0, (ball[0] - (-6.5)) / max(1e-6, -middle[0])) * middle
         return np.array([spot[0], np.clip(spot[1], -1.2, 1.2)])
 
+    def _potential(self):
+        """Higher (closer to 0) when the goalie stands near the spot that narrows the angle."""
+        ball, _ = self._ball()
+        pos, _, _ = self._keeper()
+        return -self.cfg["shaping"] * min(np.linalg.norm(pos - self._good_spot(ball)), 2.0)
+
     def step(self, action):
         reward = self._apply_action(action)
         for _ in range(PHYSICS_STEPS):
@@ -279,9 +318,10 @@ class GoalieEnv(gym.Env):
         ball, vel = self._ball()
         pos, _, _ = self._keeper()
 
-        # Small hint every step: be near the spot that narrows the angle
-        if ball[0] > -6.4:
-            reward -= 0.01 * min(np.linalg.norm(pos - self._good_spot(ball)), 2.0)
+        # Positioning hint, potential-based: gamma * potential(new) - potential(old)
+        potential = self._potential()
+        reward += self.cfg["shaping_gamma"] * potential - self.prev_potential
+        self.prev_potential = potential
 
         terminated, outcome = False, None
         if self.phase == "shot":

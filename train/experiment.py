@@ -79,5 +79,8 @@ def parse_env_config(text):
     config = {}
     for item in text.split():
         key, value = item.split("=", 1)
-        config[key] = json.loads(value)
+        try:
+            config[key] = json.loads(value)
+        except json.JSONDecodeError:
+            config[key] = value  # plain words, e.g. stage=easy
     return config
