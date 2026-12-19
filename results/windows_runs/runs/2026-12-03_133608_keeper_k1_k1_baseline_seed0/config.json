@@ -1,0 +1,18 @@
+{
+  "run_id": "2026-12-03_133608_keeper_k1_k1_baseline_seed0",
+  "date": "2026-12-03_133608",
+  "behaviour": "keeper_k1",
+  "name": "k1_baseline",
+  "seed": 0,
+  "git_commit": "c5d45ff",
+  "git_dirty": true,
+  "notes": "first full run with K1 limits",
+  "steps": 1000000,
+  "n_envs": 8,
+  "n_steps": 256,
+  "batch_size": 256,
+  "learning_rate": 0.0003,
+  "gamma": 0.98,
+  "ent_coef": 0.0,
+  "log_std_init": -1.0
+}

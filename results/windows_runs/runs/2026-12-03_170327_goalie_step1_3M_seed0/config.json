@@ -1,0 +1,19 @@
+{
+  "run_id": "2026-12-03_170327_goalie_step1_3M_seed0",
+  "date": "2026-12-03_170327",
+  "behaviour": "goalie",
+  "name": "step1_3M",
+  "seed": 0,
+  "git_commit": "c5d45ff",
+  "git_dirty": true,
+  "notes": "step 1 full randomisation",
+  "steps": 3000000,
+  "n_envs": 8,
+  "n_steps": 256,
+  "batch_size": 256,
+  "learning_rate": 0.0003,
+  "gamma": 0.98,
+  "ent_coef": 0.0,
+  "log_std_init": -1.0,
+  "env_config": {}
+}

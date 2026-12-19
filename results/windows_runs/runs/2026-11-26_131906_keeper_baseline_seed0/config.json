@@ -1,0 +1,18 @@
+{
+  "run_id": "2026-11-26_131906_keeper_baseline_seed0",
+  "date": "2026-11-26_131906",
+  "behaviour": "keeper",
+  "name": "baseline",
+  "seed": 0,
+  "git_commit": "d2eee44",
+  "git_dirty": true,
+  "notes": "first full run with tracking",
+  "steps": 1000000,
+  "n_envs": 8,
+  "n_steps": 256,
+  "batch_size": 256,
+  "learning_rate": 0.0003,
+  "gamma": 0.98,
+  "ent_coef": 0.0,
+  "log_std_init": -1.0
+}

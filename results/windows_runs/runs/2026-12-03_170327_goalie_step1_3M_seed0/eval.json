@@ -1,0 +1,13 @@
+{
+  "episodes": 1000,
+  "save_rate": 0.1276,
+  "save_rate_ci95": 0.0299,
+  "saves": 61,
+  "goals": 417,
+  "wide": 392,
+  "short": 115,
+  "timeouts": 15,
+  "wasted_stances": 28,
+  "train_time_s": 819,
+  "fps": 3662
+}
