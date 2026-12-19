@@ -35,15 +35,20 @@ class World:
         self.data.qpos[q : q + 7] = [*position, BALL_RADIUS, 1, 0, 0, 0]
         self.data.qvel[v : v + 6] = [*velocity, 0, -velocity[1] / BALL_RADIUS, velocity[0] / BALL_RADIUS, 0]
 
-    def step(self, requests):
-        """Advance 20 ms. requests: one (forward, sideways, turn) per robot, -1 to 1."""
+    def step(self, requests, check=None):
+        """Advance 20 ms. requests: one (forward, sideways, turn) per robot, -1 to 1. check runs after every physics step."""
         ctrl = self.data.ctrl
         for i, (walk, request) in enumerate(zip(self.walks, requests, strict=True)):
             forward, sideways, turn = walk.step(*request)
             heading = self.data.qpos[self.robot_q[i] + 2]
             c, s = cos(heading), sin(heading)
             ctrl[3 * i : 3 * i + 3] = (c * forward - s * sideways, s * forward + c * sideways, turn)
-        mujoco.mj_step(self.model, self.data, PHYSICS_STEPS)
+        if check is None:
+            mujoco.mj_step(self.model, self.data, PHYSICS_STEPS)
+            return
+        for _ in range(PHYSICS_STEPS):
+            mujoco.mj_step(self.model, self.data)
+            check()
 
     def robot(self, i):
         """Position and heading of robot i."""

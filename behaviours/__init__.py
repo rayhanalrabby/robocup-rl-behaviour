@@ -1,7 +1,7 @@
 import importlib
 
 # Add new behaviours here: name -> module in this folder
-BEHAVIOURS = ["keeper", "keeper_k1", "goalie"]
+BEHAVIOURS = ["keeper", "keeper_k1", "goalie", "goalie_k1"]
 
 
 def load(name):
