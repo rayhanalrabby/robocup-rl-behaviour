@@ -150,3 +150,16 @@ def test_six_robots():
     assert all(world.robot(i)[0][1] < 1.6 for i in range(6))
     with pytest.raises(ValueError):
         World(4, 3)
+
+
+def test_showcase_look_does_not_change_the_physics():
+    from figures import k1_model
+    from figures.showcase import showcase
+    if not k1_model.MESHES.exists():
+        pytest.skip("K1 meshes not converted yet, run figures/make_figures.py first")
+    xml, files = showcase(1, 1, shadows=1024)
+    plain, pretty = World(1, 1), World(1, 1, xml=xml, assets=files)
+    for world in (plain, pretty):
+        world.reset([(-6.5, 0.1, 0.2), (-3, 1, 3)], (-4, 0.15), (-3.0, 0.0))
+        run(world, [(0.4, 0.5, 0.3), (1, -0.2, -0.6)], 2.0)
+    np.testing.assert_allclose(pretty.data.qpos, plain.data.qpos, atol=1e-9)
