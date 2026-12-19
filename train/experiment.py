@@ -14,10 +14,10 @@ FIRST_COLUMNS = ["run_id", "date", "behaviour", "policy", "name", "seed", "git_c
 
 
 def git_info():
-    """Current commit and whether there are uncommitted changes."""
+    """Current commit and whether the code has uncommitted changes (new results do not count)."""
     try:
         commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
-        dirty = bool(subprocess.run(["git", "status", "--porcelain"], cwd=ROOT, capture_output=True, text=True).stdout.strip())
+        dirty = bool(subprocess.run(["git", "status", "--porcelain", "--", ".", ":!results"], cwd=ROOT, capture_output=True, text=True).stdout.strip())
         return commit or "none", dirty
     except FileNotFoundError:
         return "none", False

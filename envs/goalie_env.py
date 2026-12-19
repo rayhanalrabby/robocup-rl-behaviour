@@ -127,6 +127,9 @@ class GoalieEnv(gym.Env):
     def reset(self, seed=None, options=None):
         super().reset(seed=seed)
         rng = self.np_random
+        # Vision noise has its own generator: how often the ball is seen depends on the policy,
+        # so sharing one generator would give every policy different shots for the same seed
+        self.noise_rng = np.random.default_rng(int(rng.integers(2**63)))
         mujoco.mj_resetData(self.model, self.data)
 
         # Goalie: random start in front of the goal, roughly facing the field
@@ -248,8 +251,8 @@ class GoalieEnv(gym.Env):
         self.seen_now = in_range and in_view
         if self.seen_now:
             noise = self.cfg["ball_noise"] * dist
-            self.seen_pos = ball + self.np_random.normal(0, noise, 2)
-            self.seen_vel = vel + self.np_random.normal(0, noise, 2)
+            self.seen_pos = ball + self.noise_rng.normal(0, noise, 2)
+            self.seen_vel = vel + self.noise_rng.normal(0, noise, 2)
             self.seen_time = self.data.time
 
     def _ball_estimate(self):
