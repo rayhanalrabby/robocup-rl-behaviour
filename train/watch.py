@@ -10,6 +10,7 @@ import mujoco.viewer
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import behaviours
+from sim.views import ViewKeys
 from train.experiment import find_run, parse_env_config
 
 p = argparse.ArgumentParser(description="Watch a policy in the viewer.")
@@ -33,7 +34,8 @@ else:
     policy = behaviour.SCRIPTED[args.policy]
 
 env = behaviour.ENV(**env_config)
-with mujoco.viewer.launch_passive(env.model, env.data, show_left_ui=False, show_right_ui=False) as viewer:
+keys = ViewKeys()
+with mujoco.viewer.launch_passive(env.model, env.data, show_left_ui=False, show_right_ui=False, key_callback=keys) as viewer:
     # Look from the field towards the goal
     viewer.cam.lookat[:] = [-5.8, 0.0, 0.3]
     viewer.cam.distance = 6.0
@@ -46,6 +48,7 @@ with mujoco.viewer.launch_passive(env.model, env.data, show_left_ui=False, show_
             step_start = time.time()
             obs, reward, terminated, truncated, info = env.step(policy(obs))
             done = terminated or truncated
+            keys.keep(viewer)
             viewer.sync()
             time.sleep(max(0.0, 0.02 - (time.time() - step_start)))  # real speed: 20 ms per decision
         print(f"episode {episode + 1}: {info['outcome']}")

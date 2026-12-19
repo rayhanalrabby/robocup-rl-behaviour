@@ -2,6 +2,7 @@
 
 python sim/world_demo.py                    live viewer
 python sim/world_demo.py --video demo.mp4   video file (needs ffmpeg)
+python sim/world_demo.py --pictures folder  one picture of each view, no window
 
 The robots move with the K1 walk model. There is no leg animation and the two kicks are set by hand:
 the kick skill comes in a later step.
@@ -17,14 +18,17 @@ from pathlib import Path
 parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 parser.add_argument("--video", help="write a video instead of opening the viewer")
 parser.add_argument("--plain", action="store_true", help="training look, without the K1 meshes")
+parser.add_argument("--pictures", help="save a picture of every view in this folder instead of opening the viewer")
+parser.add_argument("--time", type=float, default=1.2, help="moment of the demo for the pictures, in seconds")
 args = parser.parse_args()
-if args.video and sys.platform == "linux":
+if (args.video or args.pictures) and sys.platform == "linux":
     os.environ.setdefault("MUJOCO_GL", "egl")
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import mujoco
 
 from figures import k1_model
+from sim.views import NAMES, ViewKeys, set_view
 from world.constants import MAX_SIDEWAYS, MAX_TURN
 from world.world import World
 
@@ -110,10 +114,30 @@ def record(path):
     print(f"saved {path}; ball ends at x = {ball[0]:.2f} m, so it was", "a goal" if ball[0] < -7.0 and abs(ball[1]) < 1.2 else "saved")
 
 
+def pictures(folder):
+    """Every view from sim/views.py at one moment of the demo."""
+    import matplotlib.pyplot as plt
+    world, done, size = make_world(), {"pass": False, "shot": False}, (1600, 1000)
+    world.model.vis.global_.offwidth, world.model.vis.global_.offheight = size
+    world.reset(START, BALL)
+    while world.data.time < args.time:
+        advance(world, done)
+    Path(folder).mkdir(parents=True, exist_ok=True)
+    camera, options = mujoco.MjvCamera(), mujoco.MjvOption()
+    options.geomgroup[3] = 0
+    with mujoco.Renderer(world.model, size[1], size[0]) as renderer:
+        for key, name in NAMES.items():
+            set_view(camera, key, size[0] / size[1])
+            renderer.update_scene(world.data, camera, options)
+            path = Path(folder) / f"{'plain' if args.plain else 'k1'}_{key}_{name.replace(',', '').replace(' ', '_')}.png"
+            plt.imsave(path, renderer.render())
+            print("saved", path)
+
+
 def watch():
     import mujoco.viewer
-    world = make_world()
-    with mujoco.viewer.launch_passive(world.model, world.data, show_left_ui=False, show_right_ui=False) as viewer:
+    world, keys = make_world(), ViewKeys()
+    with mujoco.viewer.launch_passive(world.model, world.data, show_left_ui=False, show_right_ui=False, key_callback=keys) as viewer:
         broadcast_camera(viewer.cam)
         viewer.opt.geomgroup[3] = 0
         while viewer.is_running():
@@ -122,9 +146,10 @@ def watch():
             while viewer.is_running() and world.data.time < DURATION:
                 start = time.time()
                 advance(world, done)
+                keys.keep(viewer)
                 viewer.sync()
                 time.sleep(max(0.0, world.dt - (time.time() - start)))
 
 
 if __name__ == "__main__":
-    record(args.video) if args.video else watch()
+    record(args.video) if args.video else pictures(args.pictures) if args.pictures else watch()
