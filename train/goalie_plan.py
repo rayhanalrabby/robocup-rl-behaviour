@@ -1,5 +1,6 @@
 """Train the K1 goalkeeper from start to finish: easy stage, then the full task, for several seeds.
 
+python -m train.goalie_plan --quick          short check first: 1 seed, 400k easy + 1.2M full
 python -m train.goalie_plan                  3 seeds, 1M easy + 6M full decisions each
 python -m train.goalie_plan --seeds 0        one seed
 python -m train.goalie_plan --summary        only print the results so far
@@ -45,6 +46,15 @@ def train(name, seed, *options):
     return done
 
 
+def gate(folder, stage):
+    """Stop the whole plan if a finished stage is no better than the simple angle goalie, so no hours are wasted."""
+    learned = json.loads((folder / "eval.json").read_text())["save_rate"]
+    angle = goalie_k1.evaluate(goalie_k1.SCRIPTED["angle"], env_config={"stage": stage})["save_rate"]
+    print(f"CHECK {stage}: learned {learned:.1%}, angle goalie {angle:.1%}: {'good, carrying on' if learned > angle else 'NOT learning'}", flush=True)
+    if learned <= angle:
+        raise SystemExit("Stopped here so no more time is wasted. Send the PRACTICE lines above to find out why.")
+
+
 def summary(names, seeds):
     print("\n===== Save rate on the same 1,000 test shots, full task =====")
     for name, policy in goalie_k1.SCRIPTED.items():
@@ -68,12 +78,17 @@ if __name__ == "__main__":
     p.add_argument("--full-steps", type=int, default=6_000_000)
     p.add_argument("--tag", default="plan", help="name of this set of runs, change it if you change the settings")
     p.add_argument("--summary", action="store_true")
+    p.add_argument("--quick", action="store_true", help="short check that it learns, before the long training")
     args = p.parse_args()
+    if args.quick:
+        args.seeds, args.easy_steps, args.full_steps, args.tag = [0], 400_000, 1_200_000, "quick"
     names = (f"{args.tag}_easy", f"{args.tag}_full")
     if not args.summary:
         if git_info()[1]:
             print("Note: the code has uncommitted changes")
         for seed in args.seeds:
             easy = train(names[0], seed, "--steps", str(args.easy_steps), "--env-config", "stage=easy", "--lr-end", "0.1")
-            train(names[1], seed, "--steps", str(args.full_steps), "--env-config", "stage=full", "--lr-end", "0.1", "--init-from", easy.name)
+            gate(easy, "easy")
+            full = train(names[1], seed, "--steps", str(args.full_steps), "--env-config", "stage=full", "--lr-end", "0.1", "--init-from", easy.name)
+            gate(full, "full")
     summary(names, args.seeds)

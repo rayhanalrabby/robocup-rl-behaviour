@@ -40,6 +40,11 @@ class KeepBest(BaseCallback):
             f.write(f"{self.num_timesteps},{rate}\n")
         print(f"PRACTICE after {self.num_timesteps:,} decisions: {rate:.1%} saved (best {self.best:.1%} at {self.best_step:,})", flush=True)
 
+    def _on_training_start(self):
+        for name, policy in getattr(self.behaviour, "SCRIPTED", {}).items():  # what the practice numbers should beat
+            rate = self.behaviour.evaluate(policy, PRACTICE_EPISODES, self.env_config, first_seed=PRACTICE_SEED)["save_rate"]
+            print(f"TO BEAT on the practice shots: {name} {rate:.1%}", flush=True)
+
     def _on_step(self):
         return True
 
