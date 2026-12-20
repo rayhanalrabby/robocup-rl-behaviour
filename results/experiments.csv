@@ -1,15 +1,33 @@
-run_id,date,behaviour,policy,name,seed,git_commit,git_dirty,notes,episodes,save_rate,save_rate_ci95,saves,goals,misses,timeouts,steps,n_envs,n_steps,batch_size,learning_rate,gamma,ent_coef,log_std_init,train_time_s,fps,env_config,wide,short,wasted_stances,init_from
-2026-11-26_131852_keeper_scripted_static,2026-11-26_131852,keeper,scripted_static,static,,d2eee44,True,,1000,0.1302,0.0213,125,835,8,32,,,,,,,,,,,,,,,
-2026-11-26_131852_keeper_scripted_angle,2026-11-26_131852,keeper,scripted_angle,angle,,d2eee44,True,,1000,0.3281,0.0299,311,637,6,46,,,,,,,,,,,,,,,
-2026-11-26_131852_keeper_scripted_intercept,2026-11-26_131852,keeper,scripted_intercept,intercept,,d2eee44,True,,1000,0.9263,0.0165,893,71,0,36,,,,,,,,,,,,,,,
-2026-11-26_131906_keeper_baseline_seed0,2026-11-26_131906,keeper,ppo,baseline,0,d2eee44,True,first full run with tracking,1000,0.2023,0.0253,196,773,7,24,1000000,8,256,256,0.0003,0.98,0.0,-1.0,360,2778,,,,,
-2026-12-03_133517_keeper_k1_scripted_static,2026-12-03_133517,keeper_k1,scripted_static,static,,c5d45ff,True,,1000,0.2474,0.0274,235,715,50,0,,,,,,,,,,,,,,,
-2026-12-03_133517_keeper_k1_scripted_team,2026-12-03_133517,keeper_k1,scripted_team,team,,c5d45ff,True,,1000,0.5,0.0318,475,475,50,0,,,,,,,,,,,,,,,
-2026-12-03_133517_keeper_k1_scripted_intercept,2026-12-03_133517,keeper_k1,scripted_intercept,intercept,,c5d45ff,True,,1000,0.976,0.0095,976,24,0,0,,,,,,,,,,,,,,,
-2026-12-03_133517_keeper_k1_scripted_intercept_stance,2026-12-03_133517,keeper_k1,scripted_intercept_stance,intercept_stance,,c5d45ff,True,,1000,0.976,0.0095,976,24,0,0,,,,,,,,,,,,,,,
-2026-12-03_133608_keeper_k1_k1_baseline_seed0,2026-12-03_133608,keeper_k1,ppo,k1_baseline,0,c5d45ff,True,first full run with K1 limits,1000,0.5225,0.0317,499,456,45,0,1000000,8,256,256,0.0003,0.98,0.0,-1.0,259,3859,,,,,
-2026-12-03_164428_goalie_scripted_static,2026-12-03_164428,goalie,scripted_static,static,,c5d45ff,True,,1000,0.1123,0.0285,53,419,,7,,,,,,,,,,,{},398,123,0,
-2026-12-03_164428_goalie_scripted_angle,2026-12-03_164428,goalie,scripted_angle,angle,,c5d45ff,True,,1000,0.3411,0.0426,162,313,,7,,,,,,,,,,,{},388,130,0,
-2026-12-03_164428_goalie_scripted_intercept,2026-12-03_164428,goalie,scripted_intercept,intercept,,c5d45ff,True,,1000,0.6008,0.0438,289,192,,5,,,,,,,,,,,{},393,121,119,
-2026-12-03_170327_goalie_step1_3M_seed0,2026-12-03_170327,goalie,ppo,step1_3M,0,c5d45ff,True,step 1 full randomisation,1000,0.1276,0.0299,61,417,,15,3000000,8,256,256,0.0003,0.98,0.0,-1.0,819,3662,{},392,115,28,
-2026-12-04_164316_goalie_easy_3M_seed0,2026-12-04_164316,goalie,ppo,easy_3M,0,9d4f95d,False,,1000,0.2455,0.0276,230,707,,2,3000000,8,256,256,0.0003,0.98,0.0,-1.0,2305,1301,"{""stage"": ""easy""}",0,61,492,
+run_id,date,behaviour,policy,name,seed,git_commit,git_dirty,notes,episodes,save_rate,save_rate_ci95,saves,goals,misses,timeouts,steps,n_envs,n_steps,batch_size,learning_rate,gamma,ent_coef,log_std_init,train_time_s,fps,env_config,wide,short,wasted_stances,init_from,lr_end,check_every,device,best_step,practice_save_rate
+2026-11-26_131852_keeper_scripted_static,2026-11-26_131852,keeper,scripted_static,static,,d2eee44,True,,1000,0.1302,0.0213,125,835,8,32,,,,,,,,,,,,,,,,,,,,
+2026-11-26_131852_keeper_scripted_angle,2026-11-26_131852,keeper,scripted_angle,angle,,d2eee44,True,,1000,0.3281,0.0299,311,637,6,46,,,,,,,,,,,,,,,,,,,,
+2026-11-26_131852_keeper_scripted_intercept,2026-11-26_131852,keeper,scripted_intercept,intercept,,d2eee44,True,,1000,0.9263,0.0165,893,71,0,36,,,,,,,,,,,,,,,,,,,,
+2026-11-26_131906_keeper_baseline_seed0,2026-11-26_131906,keeper,ppo,baseline,0,d2eee44,True,first full run with tracking,1000,0.2023,0.0253,196,773,7,24,1000000,8,256,256,0.0003,0.98,0.0,-1.0,360,2778,,,,,,,,,,
+2026-12-03_133517_keeper_k1_scripted_static,2026-12-03_133517,keeper_k1,scripted_static,static,,c5d45ff,True,,1000,0.2474,0.0274,235,715,50,0,,,,,,,,,,,,,,,,,,,,
+2026-12-03_133517_keeper_k1_scripted_team,2026-12-03_133517,keeper_k1,scripted_team,team,,c5d45ff,True,,1000,0.5,0.0318,475,475,50,0,,,,,,,,,,,,,,,,,,,,
+2026-12-03_133517_keeper_k1_scripted_intercept,2026-12-03_133517,keeper_k1,scripted_intercept,intercept,,c5d45ff,True,,1000,0.976,0.0095,976,24,0,0,,,,,,,,,,,,,,,,,,,,
+2026-12-03_133517_keeper_k1_scripted_intercept_stance,2026-12-03_133517,keeper_k1,scripted_intercept_stance,intercept_stance,,c5d45ff,True,,1000,0.976,0.0095,976,24,0,0,,,,,,,,,,,,,,,,,,,,
+2026-12-03_133608_keeper_k1_k1_baseline_seed0,2026-12-03_133608,keeper_k1,ppo,k1_baseline,0,c5d45ff,True,first full run with K1 limits,1000,0.5225,0.0317,499,456,45,0,1000000,8,256,256,0.0003,0.98,0.0,-1.0,259,3859,,,,,,,,,,
+2026-12-03_164428_goalie_scripted_static,2026-12-03_164428,goalie,scripted_static,static,,c5d45ff,True,,1000,0.1123,0.0285,53,419,,7,,,,,,,,,,,{},398,123,0,,,,,,
+2026-12-03_164428_goalie_scripted_angle,2026-12-03_164428,goalie,scripted_angle,angle,,c5d45ff,True,,1000,0.3411,0.0426,162,313,,7,,,,,,,,,,,{},388,130,0,,,,,,
+2026-12-03_164428_goalie_scripted_intercept,2026-12-03_164428,goalie,scripted_intercept,intercept,,c5d45ff,True,,1000,0.6008,0.0438,289,192,,5,,,,,,,,,,,{},393,121,119,,,,,,
+2026-12-03_170327_goalie_step1_3M_seed0,2026-12-03_170327,goalie,ppo,step1_3M,0,c5d45ff,True,step 1 full randomisation,1000,0.1276,0.0299,61,417,,15,3000000,8,256,256,0.0003,0.98,0.0,-1.0,819,3662,{},392,115,28,,,,,,
+2026-12-04_164316_goalie_easy_3M_seed0,2026-12-04_164316,goalie,ppo,easy_3M,0,9d4f95d,False,,1000,0.2455,0.0276,230,707,,2,3000000,8,256,256,0.0003,0.98,0.0,-1.0,2305,1301,"{""stage"": ""easy""}",0,61,492,,,,,,
+2026-12-19_071737_goalie_scripted_static,2026-12-19_071737,goalie,scripted_static,static,,72d30ea,False,,1000,0.1164,0.0206,108,820,,0,,,,,,,,,,,"{""stage"": ""easy""}",0,72,0,,,,,,
+2026-12-19_071737_goalie_scripted_angle,2026-12-19_071737,goalie,scripted_angle,angle,,72d30ea,False,,1000,0.462,0.0317,438,510,,0,,,,,,,,,,,"{""stage"": ""easy""}",0,52,0,,,,,,
+2026-12-19_071737_goalie_scripted_intercept,2026-12-19_071737,goalie,scripted_intercept,intercept,,72d30ea,False,,1000,0.9369,0.0151,935,63,,0,,,,,,,,,,,"{""stage"": ""easy""}",0,2,0,,,,,,
+2026-12-19_071921_goalie_scripted_static,2026-12-19_071921,goalie,scripted_static,static,,72d30ea,False,,1000,0.0911,0.0251,46,459,,8,,,,,,,,,,,"{""stage"": ""full""}",355,132,0,,,,,,
+2026-12-19_071921_goalie_scripted_angle,2026-12-19_071921,goalie,scripted_angle,angle,,72d30ea,False,,1000,0.3469,0.042,171,322,,10,,,,,,,,,,,"{""stage"": ""full""}",356,141,0,,,,,,
+2026-12-19_071921_goalie_scripted_intercept,2026-12-19_071921,goalie,scripted_intercept,intercept,,72d30ea,False,,1000,0.5912,0.0431,295,204,,10,,,,,,,,,,,"{""stage"": ""full""}",360,131,101,,,,,,
+2026-12-19_072133_goalie_scripted_static,2026-12-19_072133,goalie,scripted_static,static,,72d30ea,False,,1000,0.0911,0.0251,46,459,,8,,,,,,,,,,,"{""stage"": ""perfect_vision""}",355,132,0,,,,,,
+2026-12-19_072133_goalie_scripted_angle,2026-12-19_072133,goalie,scripted_angle,angle,,72d30ea,False,,1000,0.4404,0.0437,218,277,,8,,,,,,,,,,,"{""stage"": ""perfect_vision""}",358,139,0,,,,,,
+2026-12-19_072133_goalie_scripted_intercept,2026-12-19_072133,goalie,scripted_intercept,intercept,,72d30ea,False,,1000,0.8854,0.0278,448,58,,7,,,,,,,,,,,"{""stage"": ""perfect_vision""}",362,125,115,,,,,,
+2026-12-19_072349_goalie_eval_2026-12-04_164316_goalie_easy_3M_seed0,2026-12-19_072349,goalie,ppo,re-evaluation of 2026-12-04_164316_goalie_easy_3M_seed0,,72d30ea,False,,1000,0.2367,0.0272,222,716,,0,,,,,,,,,,,"{""stage"": ""easy""}",0,62,524,,,,,,
+2026-12-20_024129_goalie_k1_quick_easy_seed0,2026-12-20_024129,goalie_k1,ppo,quick_easy,0,71cdef9,False,,1000,0.95,0.0135,950,50,,0,400000,16,256,512,0.0003,0.99,0.0,-1.0,135,2969,"{""stage"": ""easy""}",0,0,0,,0.1,250000,cpu,401408,0.936
+2026-12-20_024436_goalie_k1_quick_full_seed0,2026-12-20_024436,goalie_k1,ppo,quick_full,0,71cdef9,False,,1000,0.7173,0.039,368,145,,0,1200000,16,256,512,0.0003,0.99,0.0,-1.0,370,3241,"{""stage"": ""full""}",369,118,0,2026-12-20_024129_goalie_k1_quick_easy_seed0,0.1,250000,cpu,1200128,0.7202
+2026-12-20_025328_goalie_k1_plan_easy_seed0,2026-12-20_025328,goalie_k1,ppo,plan_easy,0,71cdef9,False,,1000,0.978,0.0091,978,22,,0,1000000,16,256,512,0.0003,0.99,0.0,-1.0,314,3199,"{""stage"": ""easy""}",0,0,0,,0.1,250000,cpu,761856,0.97
+2026-12-20_025932_goalie_k1_plan_full_seed0,2026-12-20_025932,goalie_k1,ppo,plan_full,0,71cdef9,False,,1000,0.7466,0.0376,383,130,,0,6000000,16,256,512,0.0003,0.99,0.0,-1.0,1792,3349,"{""stage"": ""full""}",369,118,0,2026-12-20_025328_goalie_k1_plan_easy_seed0,0.1,250000,cpu,4063232,0.7303
+2026-12-20_033025_goalie_k1_plan_easy_seed1,2026-12-20_033025,goalie_k1,ppo,plan_easy,1,71cdef9,False,,1000,0.972,0.0102,972,28,,0,1000000,16,256,512,0.0003,0.99,0.0,-1.0,293,3419,"{""stage"": ""easy""}",0,0,0,,0.1,250000,cpu,761856,0.958
+2026-12-20_033609_goalie_k1_plan_full_seed1,2026-12-20_033609,goalie_k1,ppo,plan_full,1,71cdef9,False,,1000,0.6452,0.0414,331,182,,0,6000000,16,256,512,0.0003,0.99,0.0,-1.0,1730,3469,"{""stage"": ""full""}",369,118,0,2026-12-20_033025_goalie_k1_plan_easy_seed1,0.1,250000,cpu,2031616,0.6694
+2026-12-20_040605_goalie_k1_plan_easy_seed2,2026-12-20_040605,goalie_k1,ppo,plan_easy,2,71cdef9,False,,1000,0.972,0.0102,972,28,,0,1000000,16,256,512,0.0003,0.99,0.0,-1.0,292,3437,"{""stage"": ""easy""}",0,0,0,,0.1,250000,cpu,1003520,0.966
+2026-12-20_041147_goalie_k1_plan_full_seed2,2026-12-20_041147,goalie_k1,ppo,plan_full,2,71cdef9,False,,1000,0.7559,0.0372,387,125,,0,6000000,16,256,512,0.0003,0.99,0.0,-1.0,1767,3395,"{""stage"": ""full""}",370,118,0,2026-12-20_040605_goalie_k1_plan_easy_seed2,0.1,250000,cpu,5586944,0.7718
