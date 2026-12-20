@@ -12,6 +12,7 @@ DEFAULTS = {
     **{k: v for k, v in V1_DEFAULTS.items() if k not in ("side_ratio", "turn_speed", "accel", "decel", "stance", "stance_delay", "wasted_stance_penalty")},
     "decide_every": 5,  # walk steps of 20 ms per decision, so the goalie decides every 0.1 s
     "shaping_gamma": 0.99,  # train with --gamma 0.99 as well
+    "hint": "path",  # what the positioning hint rewards once a shot is on target: "path" = being in the ball's way, "spot" = the angle spot as before
     "look": "plain",  # "k1" shows the K1 meshes for pictures. It never changes the physics, do not use it for training
 }
 ON_TARGET_Y = GOAL_HALF_WIDTH - BALL_RADIUS  # ball centre passes between the posts without touching them
@@ -95,8 +96,19 @@ class GoalieK1Env(GoalieEnv):
         self.phase = "pass"
 
     def _check_touch(self):
-        if self.phase == "shot" and not self.touched:
-            self.touched = self._touching_ball()
+        if self.phase == "shot" and not self.touched and self.data.ncon:
+            geoms = self.data.contact.geom.tolist()  # reading all pairs at once is much faster than one contact at a time
+            self.touched = any(self.ball_geom in pair and not self.keeper_geoms.isdisjoint(pair) for pair in geoms)
+
+    def _potential(self):
+        """Closer to 0 when the goalie is well placed: on the angle spot before a shot, in the ball's way after one on target."""
+        if self.cfg["hint"] == "spot" or self.phase != "shot" or not self.shot_on_target:
+            return super()._potential()
+        ball, _ = self._ball()
+        pos, _, _ = self._keeper()
+        path = np.array([GOAL_X, self.shot_cross_y]) - ball
+        along = np.clip((pos - ball) @ path / max(path @ path, 1e-6), 0.0, 1.0)
+        return -self.cfg["shaping"] * min(np.linalg.norm(ball + along * path - pos), 2.0)
 
     def _result(self):
         """How the episode ended, or None. Same save and goal rules as GoalieEnv."""

@@ -81,12 +81,12 @@ def intercept_goalie(obs):
 SCRIPTED = {"static": static_goalie, "angle": angle_goalie, "intercept": intercept_goalie}
 
 
-def evaluate(policy, episodes=EVAL_EPISODES, env_config=None, env_class=ENV):
+def evaluate(policy, episodes=EVAL_EPISODES, env_config=None, env_class=ENV, first_seed=0):
     """Run the policy on the fixed set of episodes and return the results as a dict."""
     env = env_class(**(env_config or {}))
     counts = {"save": 0, "goal": 0, "wide": 0, "short": 0, "timeout": 0}
     wasted = 0
-    for seed in range(episodes):
+    for seed in range(first_seed, first_seed + episodes):
         obs, _ = env.reset(seed=seed)
         done = False
         while not done:
