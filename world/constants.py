@@ -52,7 +52,7 @@ NO_FORWARD_FROM_TURN = radians(50)  # no forward speed left
 NO_SIDEWAYS_FROM_TURN = radians(70)
 MIN_COMMAND = 0.1  # length of (m/s, m/s, rad/s)
 
-# K1 camera (cameraIntrinsics.cfg); the range is Dr. Villing's estimate
+# K1 camera (cameraIntrinsics.cfg); the range is ballMaxVisibleDistance in oracledPerceptsProvider.cfg (SimRobot setting, not measured on the K1)
 VIEW_ANGLE = radians(105)
 VIEW_RANGE = 5.0
 

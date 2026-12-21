@@ -24,7 +24,7 @@ DEFAULTS = {
     "turn_speed": 1.0,  # rad/s (57 deg/s in rerlWalkingEngine.cfg)
     "accel": 3.0,  # m/s^2 speeding up (rerlWalkingEngine.cfg commandRampParameters)
     "decel": 1.5,  # m/s^2 slowing down
-    "view_range": 5.0,  # m the goalie can see the ball, null = no limit (Rudi's estimate, to measure)
+    "view_range": 5.0,  # m the goalie can see the ball, null = no limit (ballMaxVisibleDistance in reboost's oracledPerceptsProvider.cfg, a SimRobot setting; to measure on the K1)
     "view_angle": 105.0,  # deg camera width, cameraIntrinsics.cfg openingAngleWidth
     "ball_noise": 0.03,  # m of position noise per m of distance when the ball is seen
     "kick_delay": [0.0, 3.0],  # s the ball waits before each kick or pass

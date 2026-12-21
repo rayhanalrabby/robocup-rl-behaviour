@@ -8,7 +8,7 @@ ENV = GoalieEnv
 EVAL_EPISODES = 1000  # same episodes for every policy (seeds 0 to 999)
 
 ASSUMED_SPEED = 1.0  # m/s the scripted goalies assume they can walk
-REACH = 0.52  # m, wide stance reach from the goalie's centre
+REACH = 0.52  # m, wide stance reach from the goalie's centre (genuflectRange max in goalieSaveTask.cfg, widened for the K1; the pose itself was made for the Nao)
 
 
 def read(obs):

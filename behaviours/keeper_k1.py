@@ -9,7 +9,7 @@ ENV = KeeperK1Env
 EVAL_EPISODES = 1000
 
 TEAM_POSE = np.array([-6.85, 0.0])  # centre of the goal, just in front of the line
-REACH = 0.52  # m, wide stance reach from the keeper's centre
+REACH = 0.52  # m, wide stance reach from the keeper's centre (genuflectRange max in goalieSaveTask.cfg, widened for the K1; the pose itself was made for the Nao)
 
 
 def no_save(move):
